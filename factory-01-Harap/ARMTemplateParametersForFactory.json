@@ -1,0 +1,33 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "factory-01-Harap"
+		},
+		"lsHarap1Database_password": {
+			"value": ""
+		},
+		"AzureBlobStorage1_properties_typeProperties_serviceEndpoint": {
+			"value": "https://storage01acount.blob.core.windows.net/"
+		},
+		"AzureDataLakeStorage1_properties_typeProperties_url": {
+			"value": "https://storage01acount.dfs.core.windows.net/"
+		},
+		"lsHarap1Database_properties_typeProperties_server": {
+			"value": "harap-1database.database.windows.net"
+		},
+		"lsHarap1Database_properties_typeProperties_database": {
+			"value": "free-sql-db-5650548"
+		},
+		"lsHarap1Database_properties_typeProperties_userName": {
+			"value": "harap-1database"
+		},
+		"TGR_Storage_Event_properties_PL_File_Event_parameters_file_name": {
+			"value": "@triggerBody().fileName"
+		},
+		"TGR_Storage_Event_properties_typeProperties_scope": {
+			"value": "/subscriptions/94e3ff31-5983-4518-b9ad-86fb23c99c2d/resourceGroups/RG-ADF-Learning/providers/Microsoft.Storage/storageAccounts/storage01acount"
+		}
+	}
+}
