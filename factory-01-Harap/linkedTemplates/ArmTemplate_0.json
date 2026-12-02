@@ -442,7 +442,7 @@
 					},
 					{
 						"name": "Get Metadata1",
-						"description": "getMetadata",
+						"description": "getMetadatas",
 						"type": "GetMetadata",
 						"dependsOn": [],
 						"policy": {
