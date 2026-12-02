@@ -61,7 +61,7 @@
 			},
 			{
 				"name": "Get Metadata1",
-				"description": "getMetadata",
+				"description": "get Metadata",
 				"type": "GetMetadata",
 				"dependsOn": [],
 				"policy": {
