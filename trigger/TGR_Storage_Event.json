@@ -2,7 +2,7 @@
 	"name": "TGR_Storage_Event",
 	"properties": {
 		"annotations": [],
-		"runtimeState": "Started",
+		"runtimeState": "Stopped",
 		"pipelines": [
 			{
 				"pipelineReference": {
