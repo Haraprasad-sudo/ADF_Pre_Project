@@ -1,0 +1,121 @@
+{
+	"name": "GRC_DS",
+	"properties": {
+		"linkedServiceName": {
+			"referenceName": "lsHarap1Database",
+			"type": "LinkedServiceReference"
+		},
+		"parameters": {
+			"schema": {
+				"type": "string"
+			},
+			"table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"type": "AzureSqlTable",
+		"schema": [
+			{
+				"name": "RiskID",
+				"type": "int",
+				"precision": 10
+			},
+			{
+				"name": "RiskCode",
+				"type": "varchar"
+			},
+			{
+				"name": "RiskTitle",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RiskCategory",
+				"type": "varchar"
+			},
+			{
+				"name": "BusinessUnit",
+				"type": "varchar"
+			},
+			{
+				"name": "RiskOwner",
+				"type": "nvarchar"
+			},
+			{
+				"name": "RegulationRef",
+				"type": "varchar"
+			},
+			{
+				"name": "Likelihood",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "Impact",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "InherentScore",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "ControlEffectiveness",
+				"type": "varchar"
+			},
+			{
+				"name": "ResidualScore",
+				"type": "tinyint",
+				"precision": 3
+			},
+			{
+				"name": "RiskRating",
+				"type": "varchar"
+			},
+			{
+				"name": "Status",
+				"type": "varchar"
+			},
+			{
+				"name": "EstimatedLossAmount",
+				"type": "decimal",
+				"precision": 15,
+				"scale": 2
+			},
+			{
+				"name": "IdentifiedDate",
+				"type": "date"
+			},
+			{
+				"name": "NextReviewDate",
+				"type": "date"
+			},
+			{
+				"name": "IsKeyRisk",
+				"type": "bit"
+			},
+			{
+				"name": "CreatedDate",
+				"type": "datetime2",
+				"scale": 7
+			},
+			{
+				"name": "LastModifiedDate",
+				"type": "datetime2",
+				"scale": 7
+			}
+		],
+		"typeProperties": {
+			"schema": {
+				"value": "@dataset().schema",
+				"type": "Expression"
+			},
+			"table": {
+				"value": "@dataset().table_name",
+				"type": "Expression"
+			}
+		}
+	},
+	"type": "Microsoft.DataFactory/factories/datasets"
+}

@@ -1,0 +1,27 @@
+{
+	"name": "TGR_Storage_Event",
+	"properties": {
+		"annotations": [],
+		"runtimeState": "Started",
+		"pipelines": [
+			{
+				"pipelineReference": {
+					"referenceName": "PL_File_Event",
+					"type": "PipelineReference"
+				},
+				"parameters": {
+					"file_name": "@triggerBody().fileName"
+				}
+			}
+		],
+		"type": "BlobEventsTrigger",
+		"typeProperties": {
+			"blobPathBeginsWith": "/source/blobs/sourceFile",
+			"ignoreEmptyBlobs": true,
+			"scope": "/subscriptions/94e3ff31-5983-4518-b9ad-86fb23c99c2d/resourceGroups/RG-ADF-Learning/providers/Microsoft.Storage/storageAccounts/storage01acount",
+			"events": [
+				"Microsoft.Storage.BlobCreated"
+			]
+		}
+	}
+}

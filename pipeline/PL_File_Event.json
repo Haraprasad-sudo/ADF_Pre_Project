@@ -1,0 +1,73 @@
+{
+	"name": "PL_File_Event",
+	"properties": {
+		"activities": [
+			{
+				"name": "File ingection",
+				"type": "Copy",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "BinarySource",
+						"storeSettings": {
+							"type": "AzureBlobFSReadSettings",
+							"recursive": true,
+							"wildcardFolderPath": "sourceFile",
+							"wildcardFileName": {
+								"value": "@pipeline().parameters.file_name",
+								"type": "Expression"
+							},
+							"deleteFilesAfterCompletion": false
+						},
+						"formatSettings": {
+							"type": "BinaryReadSettings"
+						}
+					},
+					"sink": {
+						"type": "BinarySink",
+						"storeSettings": {
+							"type": "AzureBlobFSWriteSettings"
+						}
+					},
+					"enableStaging": false
+				},
+				"inputs": [
+					{
+						"referenceName": "FileTransfer",
+						"type": "DatasetReference",
+						"parameters": {
+							"Folderpath": "sourceFile",
+							"Containername": "source"
+						}
+					}
+				],
+				"outputs": [
+					{
+						"referenceName": "FileTransfer",
+						"type": "DatasetReference",
+						"parameters": {
+							"Folderpath": "targetFile",
+							"Containername": "target"
+						}
+					}
+				]
+			}
+		],
+		"parameters": {
+			"file_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-02T14:27:27Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

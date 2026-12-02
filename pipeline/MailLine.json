@@ -1,0 +1,39 @@
+{
+	"name": "MailLine",
+	"properties": {
+		"activities": [
+			{
+				"name": "Send_Email",
+				"type": "WebActivity",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"method": "POST",
+					"headers": {
+						"Content-Type": "application/json"
+					},
+					"url": "https://prod-06.southindia.logic.azure.com:443/workflows/914efdef7a5c464594374f48dd71bc97/triggers/When_an_HTTP_request_is_received/paths/invoke?api-version=2016-10-01&sp=%2Ftriggers%2FWhen_an_HTTP_request_is_received%2Frun&sv=1.0&sig=K3Zq0F3rC2iQ-HktzHMxYurFitLUOOglZj6g_i0zoL0",
+					"body": {
+						"value": "{\"table_name\" : \"@{pipeline().parameters.table_name}\"}",
+						"type": "Expression"
+					}
+				}
+			}
+		],
+		"parameters": {
+			"table_name": {
+				"type": "string"
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-10-07T14:32:00Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

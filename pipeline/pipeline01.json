@@ -1,0 +1,41 @@
+{
+	"name": "pipeline01",
+	"properties": {
+		"description": "This Pipeline will be used for learning purpose",
+		"activities": [
+			{
+				"name": "Read_RiskReg",
+				"type": "Lookup",
+				"dependsOn": [],
+				"policy": {
+					"timeout": "0.12:00:00",
+					"retry": 0,
+					"retryIntervalInSeconds": 30,
+					"secureOutput": false,
+					"secureInput": false
+				},
+				"userProperties": [],
+				"typeProperties": {
+					"source": {
+						"type": "AzureSqlSource",
+						"sqlReaderQuery": "SELECT * FROM dbo.GRC_Risk_Register",
+						"queryTimeout": "02:00:00",
+						"partitionOption": "None"
+					},
+					"dataset": {
+						"referenceName": "GRC_DS",
+						"type": "DatasetReference",
+						"parameters": {
+							"schema": "fff",
+							"table_name": "ss"
+						}
+					},
+					"firstRowOnly": true
+				}
+			}
+		],
+		"annotations": [],
+		"lastPublishTime": "2026-10-01T13:04:31Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}
